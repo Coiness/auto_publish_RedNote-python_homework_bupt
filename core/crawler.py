@@ -103,8 +103,11 @@ class Crawler:
             os.makedirs(save_dir, exist_ok=True)
             
             # 下载图片
-            save_path = os.path.join(save_dir, "1.jpg")
-            tab.download(img_url, save_path)
+            # save_path = os.path.join(save_dir, "1.jpg")
+            # tab.download(img_url, save_path) <-- 错误用法，导致生成文件夹
+            
+            # 正确用法：指定目录和重命名
+            tab.download(img_url, goal_path=save_dir, rename="1.jpg")
             
             # 2. 获取其他元数据 (标题、内容、作者)
             title = tab.ele('.note-title').text
